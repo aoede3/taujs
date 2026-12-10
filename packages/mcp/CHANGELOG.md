@@ -1,5 +1,11 @@
 # @taujs/mcp
 
+## 0.12.2
+
+### Patch Changes
+
+- [#210](https://github.com/aoede3/taujs/pull/210) [`8d67756`](https://github.com/aoede3/taujs/commit/8d67756b3e7a314d7ff7fc549d61230256b19cb0) Thanks [@aoede3](https://github.com/aoede3)! - `@taujs/mcp` now requires `@modelcontextprotocol/server` 2.3.0 or later and `zod` 4.6.6 or later. Both raised floors move past published advisories: earlier server SDK releases could deliver one HTTP client's messages to another when a server or transport instance was shared, and earlier zod releases could exhaust memory validating oversized constrained collections. The bundled `taujs-mcp` command speaks stdio and is unchanged in behaviour.
+
 ## 0.12.1
 
 ### Patch Changes
