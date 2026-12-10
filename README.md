@@ -72,7 +72,7 @@ taujs/
 
 ## Development
 
-Requires **Node `>=22.12.0`** (the repo pins `22.19.0` - see [`.nvmrc`](.nvmrc)) and **pnpm** (pinned via `packageManager`; `corepack enable` will provide it).
+Requires **Node `>=22.12.0`** (the repo pins `24.24.0` - see [`.nvmrc`](.nvmrc)) and **pnpm** (pinned via `packageManager`; `corepack enable` will provide it).
 
 ```bash
 pnpm install          # single root install for the whole workspace

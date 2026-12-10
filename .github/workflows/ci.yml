@@ -16,8 +16,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Supported LTS lines (Node 20 reached end-of-life on 2026-04-30); .nvmrc pins 22.
-        node: [22.x, 24.x]
+        # Supported LTS lines: 22 (maintenance, end-of-life 2027-04-30), 24 (maintenance,
+        # the .nvmrc pin), 26 (active LTS). Node 20 reached end-of-life on 2026-04-30.
+        node: [22.x, 24.x, 26.x]
     steps:
       - uses: actions/checkout@v4
 
