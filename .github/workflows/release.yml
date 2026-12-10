@@ -26,7 +26,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22.17.0 # publish from the exact .nvmrc version
+          node-version-file: .nvmrc # publish from the exact pinned version
           cache: pnpm
           registry-url: https://registry.npmjs.org # writes .npmrc that reads NODE_AUTH_TOKEN
 
