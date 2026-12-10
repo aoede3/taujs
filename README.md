@@ -43,7 +43,7 @@ pnpm add @taujs/server @taujs/react   # npm install / yarn add also fine
 ```
 
 **Requirements:** Node `>=22.12.0` (Node 22 or 24; Node 20 reached end-of-life on 2026-04-30) and
-Vite `^8.2.1` (Vite 8's own floor; 22.12.0 is Vite 8's floor on the 22 line). The renderer
+Vite `^8.3.7` (the first 8.3 release past a critical dev-server advisory; 22.12.0 is Vite 8's floor on the 22 line). The renderer
 packages additionally peer on their framework plugin: `@vitejs/plugin-react` `^5.2.0`,
 `@vitejs/plugin-vue` `^6.0.3` or `vite-plugin-solid` `^2.11.11`.
 

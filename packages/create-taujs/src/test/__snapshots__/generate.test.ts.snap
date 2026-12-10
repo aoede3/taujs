@@ -177,7 +177,7 @@ await taujsBuild({
   "dependencies": {
     "@taujs/react": "latest",
     "@taujs/server": "latest",
-    "fastify": "^5.8.5",
+    "fastify": "^5.12.8",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -191,7 +191,7 @@ await taujsBuild({
     "esbuild": "^0.28.1",
     "tsx": "^4.19.3",
     "typescript": "^5.7.3",
-    "vite": "^8.2.1"
+    "vite": "^8.3.7"
   }
 }",
   "src/client/App.tsx": "import { Suspense } from 'react';

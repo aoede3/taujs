@@ -162,7 +162,7 @@ describe('packed config-composition consumer - defineRoutes/defineApp against a 
           type: 'module',
           dependencies: {
             '@taujs/server': `file:${tarballPath}`,
-            fastify: '^5.8.5',
+            fastify: '^5.12.8',
           },
           devDependencies: {
             typescript: '^5.5.4',

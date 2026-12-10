@@ -99,7 +99,7 @@ describe('packed service definition provenance', () => {
           name: 'service-provenance-pack-check',
           private: true,
           type: 'module',
-          dependencies: { '@taujs/server': `file:${path.join(packDest, tarball)}`, fastify: '^5.8.5' },
+          dependencies: { '@taujs/server': `file:${path.join(packDest, tarball)}`, fastify: '^5.12.8' },
           devDependencies: { '@types/node': '^20.14.9', tsx: '^4.19.3', typescript: '^5.5.4' },
         },
         null,
