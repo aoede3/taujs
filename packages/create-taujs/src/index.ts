@@ -391,8 +391,8 @@ async function generateFiles(targetDir: string, config: ProjectConfig) {
 // Values must stay compatible with @taujs/server's own peerDependencies (asserted directly against
 // the workspace manifests in pins.test.ts, so this object cannot drift from them unnoticed again).
 export const SHARED_PINS = {
-  fastify: '^5.8.5',
-  vite: '^8.2.1',
+  fastify: '^5.12.8',
+  vite: '^8.3.7',
   typescript: '^5.7.3',
   tsx: '^4.19.3',
   crossEnv: '^7.0.3',
@@ -434,7 +434,7 @@ export const FRAMEWORK_EXTRAS: Record<Framework, FrameworkExtras> = {
   },
   vue: {
     rendererPackage: '@taujs/vue',
-    runtimeDeps: { vue: '^3.5.0', '@vue/server-renderer': '^3.5.0' },
+    runtimeDeps: { vue: '^3.5.46', '@vue/server-renderer': '^3.5.46' },
     vitePlugin: ['@vitejs/plugin-vue', '^6.0.3'],
     extraDevDeps: { 'vue-tsc': '^2.1.10' },
     lint: 'vue-tsc --noEmit',
