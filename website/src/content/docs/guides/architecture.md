@@ -4,8 +4,8 @@ description: How Fastify dispatch, application contracts, renderers and build-ti
 ---
 
 τjs is an application-response orchestration layer built on Fastify and Vite. It coordinates the
-work needed to turn a declared application route into HTML, then hands rendering to the renderer
-selected by that application. Framework renderers are available for React, Vue and Solid; the
+work needed to turn a declared application route into HTML, delegating rendering to the renderer
+configured for that route. Framework renderers are available for React, Vue and Solid; the
 framework-free `@taujs/html` renderer lets an application provide its own HTML fragments.
 
 Its central boundary is straightforward:

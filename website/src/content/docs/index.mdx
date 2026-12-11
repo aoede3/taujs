@@ -33,8 +33,8 @@ import EpisodeTimeline from "../../components/EpisodeTimeline.astro";
 <h2 className="hero-lede__title">Explicit boundary, not implicit discovery</h2>
 
 τjs is an application-response orchestration layer built on Fastify and Vite. It coordinates the
-work needed to turn a declared application route into HTML, then hands rendering to the renderer that
-application selected: React, Vue, Solid, or framework-free HTML fragments of your own.
+work needed to turn a declared application route into HTML, delegating rendering to the renderer
+configured for that route: React, Vue, Solid, or framework-free HTML fragments of your own.
 
 Fastify owns HTTP dispatch and the host lifecycle. τjs owns the declared application response after
 Fastify selects a τjs route. Every development request leaves a record you can interrogate. No
