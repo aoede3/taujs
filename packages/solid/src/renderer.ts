@@ -10,7 +10,7 @@
  *
  * Managed compilation ALWAYS forces `vite-plugin-solid`'s `ssr: true` internally (verified against
  * the pinned plugin: `ssr:true` enables hydratable transforms, and false/absent produces
- * non-hydratable DOM output that is invalid for a τjs renderer). `ssr`, `babel`, `include`,
+ * non-hydratable output that is invalid for a τjs renderer). `ssr`, `babel`, `include`,
  * `exclude` and every other advanced plugin option are NOT renderer-v1 DX; raw `pluginSolid()` at
  * `@taujs/solid/plugin` remains the portable escape hatch for plain Vite.
  */
