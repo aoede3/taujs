@@ -90,9 +90,10 @@ const solidCompilerImpl: CompilerImpl = {
        *
        * It does not mean "always emit SSR output". It tells vite-plugin-solid to select output per
        * transform: Solid SSR output for SSR transforms, and HYDRATABLE DOM output for browser
-       * transforms. Without it every transform emits non-hydratable DOM output - including the
-       * server graph, where Solid's DOM runtime functions are `notSup` throw-stubs, so the first
-       * SSR render dies with "Client-only API called on the server side".
+       * transforms. Without it neither graph is hydratable: before vite-plugin-solid 2.11.15 the
+       * server graph got DOM output, where Solid's DOM runtime functions are `notSup` throw-stubs,
+       * so the first SSR render died with "Client-only API called on the server side"; from
+       * 2.11.15 it gets SSR output without hydration keys, so the client cannot adopt the markup.
        *
        * This was asserted by the design and by `solidRenderer()`'s own documentation but was NEVER
        * actually supplied here; no test drove a real SSR transform through a managed plugin, so

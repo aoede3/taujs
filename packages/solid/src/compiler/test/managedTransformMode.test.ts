@@ -21,9 +21,10 @@ import { buildSolidContribution } from '../solidCompiler.js';
  * PER TRANSFORM:
  *   - an SSR transform  -> Solid SSR output (`ssr`/`ssrHydrationKey`/`escape`)
  *   - a browser transform -> HYDRATABLE DOM output (`template` + hydration keys)
- * Without it, every transform emits non-hydratable DOM output - including the server graph, where
- * Solid's DOM runtime functions are `notSup` throw-stubs, so the first SSR render dies with
- * "Client-only API called on the server side".
+ * Without it, neither graph is hydratable. Before vite-plugin-solid 2.11.15 the server graph got DOM
+ * output, where Solid's DOM runtime functions are `notSup` throw-stubs, so the first SSR render died
+ * with "Client-only API called on the server side". From 2.11.15 the server graph gets Solid SSR
+ * output WITHOUT hydration keys, so nothing crashes but the client cannot adopt the server markup.
  *
  * So this test asserts BOTH directions from the SAME instance, which is the only way to
  * distinguish "forced SSR everywhere" from "correctly hydratable per graph".
@@ -97,7 +98,8 @@ async function transformBothWays(overrides?: { dropSsr?: boolean }) {
  *
  *   ssr:true  + SSR transform    -> ssr(_tmpl$, ssrHydrationKey())            [Solid SSR output]
  *   ssr:true  + browser transform-> _$template(...) + _$getNextElement(_tmpl$) [HYDRATABLE DOM]
- *   no ssr    + SSR transform    -> template(...) + _tmpl$()                   [DOM in the server graph]
+ *   no ssr    + SSR transform    -> template(...) + _tmpl$()                   [DOM in the server graph, < 2.11.15]
+ *                                  -> ssr(_tmpl$), no ssrHydrationKey          [NON-hydratable SSR, >= 2.11.15]
  *   no ssr    + browser transform-> _$template(...) + _tmpl$()                 [NON-hydratable DOM]
  *
  * So `getNextElement` - adopting existing server markup rather than creating fresh nodes - is the
@@ -129,11 +131,14 @@ describe('managed Solid compiler - transform MODE (the ssr:true regression)', ()
     expect(isHydratable(client), `browser output is not hydratable:\n${client.slice(0, 400)}`).toBe(true);
   });
 
-  it('WITHOUT ssr:true the SSR transform emits DOM output - the defect, reproduced', async () => {
-    const { ssr } = await transformBothWays({ dropSsr: true });
+  it('WITHOUT ssr:true neither graph is hydratable - the defect, reproduced', async () => {
+    const { ssr, client } = await transformBothWays({ dropSsr: true });
 
-    // This is what shipped before the fix, and what booted a 500 on the first SSR render.
-    expect(isDomOutput(ssr)).toBe(true);
+    // The negation of both cells above, so each is proven to depend on `ssr: true`. The server
+    // graph's output differs by plugin release (DOM before 2.11.15, which booted a 500 on the first
+    // SSR render; hydration-key-free SSR output from 2.11.15), but neither carries hydration keys,
+    // and the browser output never adopts server markup.
     expect(isSolidSsrOutput(ssr)).toBe(false);
+    expect(isHydratable(client)).toBe(false);
   });
 });
