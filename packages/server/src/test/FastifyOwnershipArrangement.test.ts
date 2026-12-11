@@ -16,7 +16,7 @@ import type { FastifyInstance } from 'fastify';
 
 const require = createRequire(import.meta.url);
 const FASTIFY_BASELINE = '5.12.8';
-const FASTIFY_PLUGIN_BASELINE = '5.1.0';
+const FASTIFY_PLUGIN_BASELINE = '6.0.1';
 const SKIP_OVERRIDE = Symbol.for('skip-override');
 const REGISTERED_PLUGINS = Symbol.for('registered-plugin');
 const PLUGIN_NAME = 'rfc0010-owned-scope';
