@@ -1,5 +1,12 @@
 # rfc-0014-recipe
 
+## 0.0.26
+
+### Patch Changes
+
+- Updated dependencies [[`1731f4b`](https://github.com/aoede3/taujs/commit/1731f4b233224cc1e7dcade9f2207d31650cb540)]:
+  - @taujs/server@0.45.1
+
 ## 0.0.25
 
 ### Patch Changes

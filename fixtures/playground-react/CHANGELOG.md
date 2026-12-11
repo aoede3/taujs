@@ -1,5 +1,13 @@
 # playground
 
+## 0.0.68
+
+### Patch Changes
+
+- Updated dependencies [[`1731f4b`](https://github.com/aoede3/taujs/commit/1731f4b233224cc1e7dcade9f2207d31650cb540)]:
+  - @taujs/server@0.45.1
+  - @taujs/react@0.11.0
+
 ## 0.0.67
 
 ### Patch Changes
